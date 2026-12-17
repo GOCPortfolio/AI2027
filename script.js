@@ -17,9 +17,9 @@ const CONFIG = {
   },
 
   event: {
-    startISO: '2027-01-30T10:00:00+01:00',   // Africa/Lagos (WAT, UTC+1)
+    startISO: '2027-04-03T10:00:00+01:00',   // Africa/Lagos (WAT, UTC+1)
     durationHours: 6,
-    dateLong: 'Saturday, 30th January 2027',
+    dateLong: 'Saturday, 3rd April 2027',
     timeLabel: '10:00 AM',
     cityLabel: 'Lagos, Nigeria',
     timeZone: 'Africa/Lagos'
