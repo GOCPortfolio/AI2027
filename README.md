@@ -15,10 +15,10 @@ Plain HTML, CSS and JavaScript. No build step. Open `index.html` with any web se
 ## 2. Things still waiting for you (search `TO CONFIRM` in `script.js`)
 - Reception venue name and address (`venues` > reception; set `tba:false`)
 - Parking and accommodation answers (`faq`)
-- Your WhatsApp number for the "Chat with us on WhatsApp" button (`credit.whatsapp`, format `2348012345678`, no +)
+- (done) WhatsApp number for the credit button is set in `credit.whatsapp`
 - Other vendors (`vendors` list; yours is already there)
 - 3 real hero photos (replace `assets/hero-1.webp`, `hero-2.webp`, `hero-3.webp`; the current 2nd and 3rd are only crops of the one photo you sent)
-- Story photos (optional; put a path in each moment's `photo:`; until then a floral frame is shown)
+- Story photos: currently crops of your one photo (`assets/story-1..3.webp`); replace with real ones
 - Gallery photos (optional; the Gallery section stays hidden until you add some to `gallery`)
 - A staff PIN in `google-apps-script.gs` (`STAFF_PIN`)
 
@@ -59,7 +59,7 @@ Four places use your address `https://gocportfolio.github.io/AI2027/`:
 The preview image is `assets/og-image-2.jpg`. To refresh an old cached preview: rename the file (e.g. `og-image-3.jpg`, and update the two image lines) or share the link with `?v=2`, then use the Facebook Sharing Debugger and press "Scrape Again".
 
 ## 7. Music
-`assets/music.mp3` is the file you supplied, compressed (mono, 40 kbps, about 1.4MB). It starts when the guest taps the seal and loops; the speaker button (top right) mutes it, and the choice is remembered.
+`assets/music.mp3` is the "Perfect" file you supplied (second version), compressed (mono, 40 kbps, about 1.4MB). It starts when the guest taps the seal and loops; the speaker button (top right) mutes it, and the choice is remembered.
 Note: a commercial song may be copyrighted. Playing it on a public website can get the site flagged or taken down by the host. If that worries you, replace it with a licensed or royalty-free track. To compress your own file:
 `ffmpeg -i input.mp3 -ac 1 -ar 32000 -b:a 40k assets/music.mp3`
 

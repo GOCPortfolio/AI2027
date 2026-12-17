@@ -212,7 +212,7 @@ main:focus{outline:none}
 .timeline{position:relative;display:grid;gap:42px;margin:10px 0 40px}
 .moment{position:relative}
 .m-frame{position:relative;width:min(100%,300px);margin:0 auto 18px;padding:8px;background:#fff;border:1px solid var(--accent-dark);box-shadow:0 0 0 4px #fff,0 0 0 5px rgba(179,138,61,.6),0 12px 30px rgba(59,38,29,.15)}
-.m-frame img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.m-frame img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%}
 .m-frame.flo{aspect-ratio:4/3;display:grid;place-items:center;background:linear-gradient(160deg,#fff,#EEF3F8)}
 .m-frame.flo img{width:78%;aspect-ratio:auto;object-fit:contain}
 .moment:nth-child(2) .m-frame.flo img{transform:scaleX(-1)}

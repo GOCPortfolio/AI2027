@@ -52,11 +52,11 @@ const CONFIG = {
   story: {
     intro: '',
     moments: [
-      { label: 'Where it began', title: 'A simple hello', photo: '',
+      { label: 'Where it began', title: 'A simple hello', photo: 'assets/story-1.webp',
         text: 'Two years ago, our beautiful journey began when we met online. What started as a simple online conversation gradually developed into a meaningful connection.' },
-      { label: 'Getting closer', title: 'Learning each other', photo: '',
+      { label: 'Getting closer', title: 'Learning each other', photo: 'assets/story-2.webp',
         text: 'We began communicating, sharing our thoughts, learning about each other, and discovering how much we had in common.' },
-      { label: 'Becoming forever', title: 'Love, trust and commitment', photo: '',
+      { label: 'Becoming forever', title: 'Love, trust and commitment', photo: 'assets/story-3.webp',
         text: 'With time, friendship grew into love, trust, and commitment. Our connection became something special and meaningful.' }
     ],
     closing: 'Looking back, we are grateful that a simple online encounter brought us together and became the beginning of our beautiful love story.'
@@ -100,7 +100,7 @@ const CONFIG = {
   // Website credit shown in the FAQ ("Chat with us on WhatsApp" button appears once a number is set)
   credit: {
     name: 'G.O.C | Brand Strategist × AI',
-    whatsapp: ''     // TO CONFIRM: your WhatsApp number in international format, no +, e.g. 2348012345678
+    whatsapp: '2348027134537'
   },
 
   vendors: [
