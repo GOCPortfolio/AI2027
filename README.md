@@ -1,47 +1,72 @@
-# Irene & Shams: Wedding Invitation Website
+# Amara & Iyke: Wedding Invitation Website (#Amaike2027)
 
-Plain HTML, CSS and JavaScript. No build step. Live address (after publishing): https://gocportfolio.github.io/I-S2026/
+Plain HTML, CSS and JavaScript. No build step. Open `index.html` with any web server (or just host the folder).
 
-## Files
-- `index.html` page structure and link-preview tags
-- `styles.css` design. Colours are at the very top
-- `script.js` **all wording and settings are in the CONFIG block at the top**. Edit only that
-- `google-apps-script.gs` receives RSVPs into a Google Sheet
-- `assets/` photos, floral corners (cut from the printed card), icons, `music.mp3`, `og-image-2.jpg`
+## 1. What is in the folder
+| File | What it is |
+|---|---|
+| `index.html` | The invitation page |
+| `styles.css` | All styling. Colours are at the very top (`:root`) |
+| `script.js` | **`CONFIG` at the top holds ALL text and settings.** Edit only that part |
+| `checkin.html` | Page the ushers use on the wedding day to scan QR passes |
+| `google-apps-script.gs` | The code you paste into Google Sheets (RSVPs, QR codes, check-in) |
+| `assets/` | Photos, florals, fonts, music, icons, link-preview image |
 
-## Things still to confirm (search for `TODO` in script.js)
-1. **Start time**: the brief said 10:15 AM, the printed card says 10:00 AM. Change `date.iso` in CONFIG (e.g. `2026-12-30T10:00:00+01:00`). Countdown, calendar and text all follow.
-2. **Venue**: the brief says Anjatom Football Field; the printed card says ERCC Church, Gwantu Dakaci. Edit `venue.ceremony` and `venue.reception` (name, address, `mapQuery`). Paste the address exactly as Google Maps shows it so the pin lands correctly.
-3. Parking answer (`faq`): the question stays hidden until you write one.
-4. Contact person name, vendors list (hidden while empty), RSVP endpoint, music file.
-5. Story, toast and gift message are drafts written for you. Edit freely.
+## 2. Things still waiting for you (search `TO CONFIRM` in `script.js`)
+- Reception venue name and address (`venues` > reception; set `tba:false`)
+- Parking and accommodation answers (`faq`)
+- (done) WhatsApp number for the credit button is set in `credit.whatsapp`
+- Other vendors (`vendors` list; yours is already there)
+- 3 real hero photos (replace `assets/hero-1.webp`, `hero-2.webp`, `hero-3.webp`; the current 2nd and 3rd are only crops of the one photo you sent)
+- Story photos: currently crops of your one photo (`assets/story-1..3.webp`); replace with real ones
+- Gallery photos (optional; the Gallery section stays hidden until you add some to `gallery`)
+- A staff PIN in `google-apps-script.gs` (`STAFF_PIN`)
 
-## Photos
-Gallery photos are `assets/g1.webp` ... `g9.webp` with small `-sm` versions for thumbnails. To swap one, replace both files (full ~1000px wide, small ~520px) and update `w`/`h` in CONFIG.gallery. `hero-1.webp`, `hero-2.webp`, `hero-3.webp` are the top slider photos (crossfade every 5.5s, change `INTERVAL` at the bottom of script.js), `envelope-card.webp` slides out of the envelope.
+## 3. Editing text
+Open `script.js` and change values inside `CONFIG`. Save, upload again. Nothing below the CONFIG block needs editing.
+Quick tests (add to the web address): `?nointro` skips the envelope; `?guest=Chioma%20Obi` greets a guest by name
+(spaces are `%20`, `&` is `%26`); `?now=2027-01-30T10:30:00%2B01:00` pretends it is that moment (to preview the "Today is the day!" and "We are married!" messages).
 
-## RSVP into Google Sheets
-1. Create a Google Sheet. Extensions > Apps Script. Paste `google-apps-script.gs`.
-2. Deploy > New deployment > Web app. Execute as: Me. Who has access: Anyone. Copy the Web App URL.
-3. Paste it into `rsvp.endpoint` in CONFIG. Submit a real test RSVP and check the sheet.
-4. After any script change, Deploy > Manage deployments > New version.
-Until the URL is set, the form tells guests to use the WhatsApp or Call buttons.
+## 4. Photos
+- Hero slider: 3 images listed in `CONFIG.hero.slides`. They cross-fade every 6 seconds, with dots and swipe. Use portrait photos about 900px wide.
+- Envelope photo: `assets/envelope-card.webp` (3:4 crop, about 900px wide).
+- Convert photos to WebP before adding (for example https://squoosh.app), keep each under about 150KB.
+- Gallery entry example: `{ full:'assets/gallery-01.webp', thumb:'assets/gallery-01-sm.webp', w:900, h:1200, alt:'Describe the photo' }`
 
-## Link preview (WhatsApp / Facebook)
-Uses `assets/og-image-2.jpg` with absolute URLs in `index.html` (4 places: canonical, og:url, og:image, twitter:image) plus `siteUrl` in CONFIG. To bust a cached preview: rename the image (e.g. og-image-3.jpg) and update the two image tags, or share with `?v=2`, then use Facebook Sharing Debugger > Scrape Again.
+## 5. RSVP, QR entry pass and check-in (Google Sheet)
+How it works: a guest who accepts gets a personal QR code on screen (they can save it as an image). The code is saved in your sheet with their name and party size. On the day, the usher scans it on `checkin.html`, sees the guest's name and party size, and taps "Check in". A second scan shows "Already checked in".
 
-## Music
-`assets/music.mp3` is a short generated placeholder. Replace it with your own **licensed** track (keep under ~1.5 MB):
-`ffmpeg -i song.mp3 -b:a 96k -ac 2 assets/music.mp3`
+Set up (do this again because the script has changed):
+1. Open your Google Sheet. **Extensions > Apps Script**.
+2. Delete everything there and paste all of `google-apps-script.gs`.
+3. Change `STAFF_PIN` to a number only your ushers know.
+4. Click **Run > setup** once and allow permissions (this creates the "RSVPs" tab).
+5. **Deploy > Manage deployments > pencil icon > Version: New version > Deploy.** Access must be **Anyone**.
+6. Paste the Web App URL into `rsvp.endpoint` in `script.js` (already filled with your current URL; keep it if you edited the existing deployment, otherwise replace it).
+7. Test: open the site, accept the RSVP, check the sheet; then open `checkin.html`, enter the PIN and type or scan the code.
+After any change to the script, always redeploy a **New version**.
 
-## Publish on GitHub Pages
-```
-cd wedding-site
-git init && git add . && git commit -m "Wedding site"
-git branch -M main
-git remote add origin https://github.com/GOCPortfolio/I-S2026.git
-git push -u origin main
-```
-Then on GitHub: Settings > Pages > Source: Deploy from a branch > main / (root). Netlify (drag the folder in) and Vercel also work. For a custom domain add the A / CNAME records your host shows, then update the 4 absolute URLs and `siteUrl`.
+Check-in page: `https://gocportfolio.github.io/AI2027/checkin.html`
+- Android Chrome: tap "Scan QR code" (camera scanning).
+- iPhone: use the normal Camera app to scan the guest's QR; it opens the check-in page and verifies automatically (the PIN is remembered on that phone after the first entry).
+- Always works: type the code under the QR (like AI27-7K2M9X).
+Keep the check-in link private (it is hidden from search engines and needs the PIN).
+Sheet columns: Timestamp, Name, Phone, Attending, Guests, Message, Codes, Checked in, Checked-in at, Arrived. If the same phone number RSVPs again, the same row is updated (no duplicates).
 
-## Personal guest links
-Add `?guest=Name` (spaces as `%20`, & as `%26`), e.g. `.../I-S2026/?guest=Mama%20Joy`. It greets them on the envelope and card and pre-fills the RSVP. `?nointro` skips the envelope (for testing).
+## 6. Link preview (WhatsApp, Facebook, Twitter)
+Four places use your address `https://gocportfolio.github.io/AI2027/`:
+`<link rel="canonical">`, `og:url`, `og:image`, `twitter:image` in `index.html` (plus `siteUrl` in `script.js`, used for QR codes and sharing). If you move to a custom domain, change all of them.
+The preview image is `assets/og-image-2.jpg`. To refresh an old cached preview: rename the file (e.g. `og-image-3.jpg`, and update the two image lines) or share the link with `?v=2`, then use the Facebook Sharing Debugger and press "Scrape Again".
+
+## 7. Music
+`assets/music.mp3` is the "Perfect" file you supplied (second version), compressed (mono, 40 kbps, about 1.4MB). It starts when the guest taps the seal and loops; the speaker button (top right) mutes it, and the choice is remembered.
+Note: a commercial song may be copyrighted. Playing it on a public website can get the site flagged or taken down by the host. If that worries you, replace it with a licensed or royalty-free track. To compress your own file:
+`ffmpeg -i input.mp3 -ac 1 -ar 32000 -b:a 40k assets/music.mp3`
+
+## 8. Free hosting
+**GitHub Pages** (your repo `GOCPortfolio/AI2027`): upload all files so `index.html` is in the repo root, then Settings > Pages > Deploy from a branch > `main` / `(root)`. Address: `https://gocportfolio.github.io/AI2027/`.
+**Netlify**: drag the whole folder onto app.netlify.com/drop. **Vercel**: import the repo, no build settings needed.
+Custom domain: buy one, then in your host's Domains screen follow its A and CNAME record instructions, and update the four absolute URLs (section 6).
+
+## 9. Checklist before sending the link
+1. TO CONFIRM items filled. 2. Real photos in. 3. New Apps Script deployed and a real test RSVP appears with a code. 4. Test check-in with that code. 5. WhatsApp preview checked in a fresh chat. 6. Opened on a real iPhone (Safari) and Android (Chrome).
