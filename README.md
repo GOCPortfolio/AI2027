@@ -13,7 +13,7 @@ Plain HTML, CSS and JavaScript. No build step. Open `index.html` with any web se
 | `assets/` | Photos, florals, fonts, music, icons, link-preview image |
 
 ## 2. Things still waiting for you (search `TO CONFIRM` in `script.js`)
-- Reception venue name and address (`venues` > reception; set `tba:false`)
+- Reception venue NAME (address is added; set `name` in `venues` > reception)
 - Parking and accommodation answers (`faq`)
 - (done) WhatsApp number for the credit button is set in `credit.whatsapp`
 - Other vendors (`vendors` list; yours is already there)

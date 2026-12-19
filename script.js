@@ -43,8 +43,8 @@ const CONFIG = {
   venues: [
     { key: 'ceremony', label: 'Ceremony', name: "St. Peter's Anglican Church", address: '12 Fagbola Street, Shogunle, Oshodi, Lagos State', time: '10:00 AM',
       mapQuery: '12, Fagbola Street, Shogunle, Lagos State, Nigeria', mapsUrl: '' },
-    { key: 'reception', label: 'Reception', name: 'Reception venue', address: '', time: '', tba: true,   // TO CONFIRM: set tba:false and fill name/address/mapQuery
-      mapQuery: '', mapsUrl: '' }
+    { key: 'reception', label: 'Reception', name: 'Reception Venue', address: '7 Jemibewon Street, Ojota, Lagos 105102, Lagos', time: '', tba: false,   // TO CONFIRM: add the venue's name above
+      mapQuery: '7 Jemibewon St, Ojota, Lagos 105102, Lagos, Nigeria', mapsUrl: '' }
   ],
 
   father: { name: 'MR. DESMOND', role: 'Career Mentor' },   // delete this line to hide the section

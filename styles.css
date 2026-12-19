@@ -196,8 +196,8 @@ main:focus{outline:none}
 .vcard::after{content:"";position:absolute;inset:11px;border:1px solid rgba(179,138,61,.45);pointer-events:none}
 .v-label{font-family:var(--font-ui);font-weight:500;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--accent-dark)}
 .v-name{font-family:var(--font-head);font-weight:600;font-size:22px;letter-spacing:.06em;text-transform:uppercase;color:var(--main);margin:10px 0 6px;line-height:1.3}
-.v-addr{color:var(--muted);font-size:19px}
-.v-time{font-family:var(--font-head);letter-spacing:.16em;color:var(--accent-dark);margin:8px 0 18px;font-size:16px}
+.v-addr{color:var(--muted);font-size:19px;margin-bottom:16px}
+.v-time{font-family:var(--font-head);letter-spacing:.16em;color:var(--accent-dark);margin:-8px 0 18px;font-size:16px}
 .v-tba{font-style:italic;color:var(--muted);margin:14px 0 4px}
 .vcard .btn-row{gap:10px;position:relative;z-index:1}
 .vcard .btn{min-height:46px;padding:0 20px}
