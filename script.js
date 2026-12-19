@@ -17,9 +17,9 @@ const CONFIG = {
   },
 
   event: {
-    startISO: '2027-01-30T10:00:00+01:00',   // Africa/Lagos (WAT, UTC+1)
+    startISO: '2027-04-03T10:00:00+01:00',   // Africa/Lagos (WAT, UTC+1)
     durationHours: 6,
-    dateLong: 'Saturday, 30th January 2027',
+    dateLong: 'Saturday, 3rd April 2027',
     timeLabel: '10:00 AM',
     cityLabel: 'Lagos, Nigeria',
     timeZone: 'Africa/Lagos'
@@ -42,9 +42,9 @@ const CONFIG = {
 
   venues: [
     { key: 'ceremony', label: 'Ceremony', name: "St. Peter's Anglican Church", address: '12 Fagbola Street, Shogunle, Oshodi, Lagos State', time: '10:00 AM',
-      mapQuery: '12, Fagbola Street, Shogunle, Lagos State, Nigeria', mapsUrl: '' },
-    { key: 'reception', label: 'Reception', name: 'Reception Venue', address: '7 Jemibewon Street, Ojota, Lagos 105102, Lagos', time: '', tba: false,   // TO CONFIRM: add the venue's name above
-      mapQuery: '7 Jemibewon St, Ojota, Lagos 105102, Lagos, Nigeria', mapsUrl: '' }
+      mapQuery: '12, Fagbola Street, Shogunle, Lagos State, Nigeria', mapsUrl: 'https://maps.app.goo.gl/UqFwoUtDLR3WXphC8' },
+    { key: 'reception', label: 'Reception', name: 'OGRA Hall', address: '7 Jemibewon Street, Ojota, Lagos 105102, Lagos', time: '', tba: false,   // TO CONFIRM: add the venue's name above
+      mapQuery: '7 Jemibewon St, Ojota, Lagos 105102, Lagos, Nigeria', mapsUrl: 'https://maps.app.goo.gl/9aFRMmV9qcsqdp9H8' }
   ],
 
   father: { name: 'MR. DESMOND', role: 'Career Mentor' },   // delete this line to hide the section
